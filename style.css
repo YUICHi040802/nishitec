@@ -187,22 +187,13 @@ h1, h2, h3, p { margin: 0; }
 /* TODO: 写真を用意したら background の行を
    background: url("写真のファイル名") center / cover; に差し替え */
 .hero__visual {
+  width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 55% 40%; /* 重機の先端（つかみ部分）が中央に来るように調整 */
   border-radius: 22px;
-  background:
-    linear-gradient(180deg, rgba(135, 190, 235, .85) 0%, rgba(190, 220, 240, .6) 45%, rgba(160, 150, 130, .9) 46%, #8a7d68 100%);
-  position: relative;
-  overflow: hidden;
-}
-.hero__visual::after {
-  content: "施工写真（差し替え予定）";
-  position: absolute;
-  left: 16px; bottom: 16px;
-  background: rgba(0, 0, 0, .45);
-  color: #fff;
-  font-size: 13px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  background: var(--bg-soft);
 }
 
 .hero__lead {
