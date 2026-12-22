@@ -22,7 +22,7 @@
   <meta property="og:locale" content="ja_JP">
   <!-- TODO: シェア用画像（1200×630）を用意したら追加 <meta property="og:image" content="..."> -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1f2a37">
+  <meta name="theme-color" content="#0a3563">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,8 @@
     "alternateName": "NISHI-TECH",
     "description": "兵庫県姫路市の解体工事業者。木造住宅・空き家・店舗・倉庫の解体、内装解体、ブロック塀撤去に対応。",
     "url": "https://www.example.com/",
+    "logo": "https://www.example.com/images/logo.jpg",
+    "image": "https://www.example.com/images/logo.jpg",
     "telephone": "000-000-0000",
     "address": {
       "@type": "PostalAddress",
@@ -74,8 +76,11 @@
   <header class="header" id="header">
     <div class="header__inner">
       <a href="#top" class="logo" aria-label="株式会社ニシテック トップへ">
-        <span class="logo__en">NISHI-TECH</span>
-        <span class="logo__ja">株式会社ニシテック</span>
+        <img src="images/logo.jpg" alt="株式会社ニシテック ロゴ" class="logo__img" width="56" height="56">
+        <span class="logo__text">
+          <span class="logo__ja">株式会社</span>
+          <span class="logo__name">ニシテック</span>
+        </span>
       </a>
 
       <nav class="gnav" id="gnav" aria-label="メインメニュー">
@@ -396,7 +401,7 @@
   <!-- ===== フッター ===== -->
   <footer class="footer">
     <div class="container">
-      <p class="footer__logo">NISHI-TECH<span>株式会社ニシテック</span></p>
+      <img src="images/logo.jpg" alt="株式会社ニシテック ロゴ" class="footer__logo" width="160" height="160" loading="lazy">
       <p class="footer__desc">姫路市を中心に、住宅・空き家・店舗の解体工事を行っています。</p>
       <ul class="footer__nav">
         <li><a href="#service">解体工事の種類</a></li>
