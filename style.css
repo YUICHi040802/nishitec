@@ -23,7 +23,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%; /* iPhoneを横向きにした時に文字が勝手に大きくなるのを防ぐ */
+  text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
@@ -32,6 +37,8 @@ body {
   line-height: 1.8;
   background: #fff;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip; /* 万一はみ出す要素があっても、ページが横にずれないようにする */
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -86,9 +93,19 @@ h1, h2, h3, p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, .95);
-  backdrop-filter: blur(8px);
   transition: box-shadow .3s;
+}
+/* すりガラス効果は疑似要素に付ける。
+   ヘッダー本体に付けると、中のスマホメニュー（position: fixed）が
+   ヘッダーの高さの中に閉じ込められて表示されなくなるため */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .header.is-scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, .06); }
 
@@ -136,17 +153,28 @@ h1, h2, h3, p { margin: 0; }
 .menu-btn.is-open span:nth-child(2) { opacity: 0; }
 .menu-btn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* スマホ時のメニュー */
+/* スマホ時のメニュー
+   ※ 画面の外（右側）に置くとページ幅が2倍に広がり横ズレの原因になるため、
+     閉じている間は「その場で透明＋非表示」にしている */
 .gnav {
   position: fixed;
   inset: var(--header-h) 0 0 0;
+  z-index: 110;
   background: #fff;
-  padding: 24px 24px 120px;
+  padding: 24px 24px calc(40px + env(safe-area-inset-bottom));
   overflow-y: auto;
-  transform: translateX(100%);
-  transition: transform .35s ease;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
 }
-.gnav.is-open { transform: translateX(0); }
+.gnav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .25s ease, transform .25s ease, visibility 0s;
+}
 .gnav__list a {
   display: block;
   padding: 16px 4px;
@@ -161,6 +189,9 @@ h1, h2, h3, p { margin: 0; }
   .gnav {
     position: static;
     transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
     padding: 0;
     margin-left: auto;
     display: flex;
@@ -256,6 +287,7 @@ h1, h2, h3, p { margin: 0; }
   border: 1px solid rgba(255, 255, 255, .35);
   border-radius: 999px;
   padding: 4px 14px;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 .hero__points strong { color: var(--yellow); margin-left: 2px; }
@@ -755,4 +787,121 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade { opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   スマホ最適化
+   ・見出しの改行位置を自然に（単語の途中で切れにくくする）
+   ・小さい画面で窮屈・縦に長すぎる部分をスマホ向けの形に組み替え
+   ========================================================= */
+.section__title,
+.hero__title,
+.card__title,
+.reason__item h3,
+.work__body h3,
+.flow__list h3,
+.worry__answer,
+.faq__item summary,
+.cta-band__text,
+.mail-form__title {
+  text-wrap: balance;      /* 行の長さをそろえて、最後の1〜2文字だけが次の行に落ちるのを防ぐ */
+  word-break: auto-phrase; /* 対応ブラウザでは文節の途中で改行しない */
+}
+
+/* ヘッダー：幅が狭いスマホでは「姫路市の解体業者」ラベルを隠してロゴを優先 */
+@media (max-width: 419px) {
+  .badge-area { display: none; }
+  .menu-btn { margin-left: auto; }
+}
+
+/* 解体工事の種類：スマホは「写真が左・文字が右」の横長カードを1列に */
+@media (max-width: 599px) {
+  .service__grid { grid-template-columns: 1fr; gap: 12px; }
+  .card {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    align-items: stretch;
+  }
+  .card .ph { aspect-ratio: auto; height: 100%; min-height: 104px; }
+  .card .ph::after { font-size: 12px; }
+  .card__body { padding: 14px 16px; align-self: center; }
+  .card__title { font-size: 16px; margin-bottom: 4px; }
+  .card__body p { font-size: 13px; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .service__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .section { padding: 56px 0; }
+  .section__desc { margin-bottom: 28px; font-size: 14px; }
+
+  /* ファーストビュー：説明文を少し小さく、ボタン類の余白を調整 */
+  .hero__inner { padding: 140px 0 32px; }
+  .hero__text { font-size: 15px; }
+  .hero__points { margin: 16px 0 20px; gap: 6px; }
+  .hero__points li { font-size: 12px; padding: 3px 12px; }
+
+  /* 選ばれる理由：番号を見出しの上に置き、文章を画面幅いっぱいに使う */
+  .reason__list { gap: 14px; margin-top: 28px; }
+  .reason__item { flex-direction: column; gap: 6px; padding: 22px 20px; }
+  .reason__num { font-size: 28px; }
+  .reason__item h3 { font-size: 17px; }
+  .reason__item p { font-size: 14px; }
+
+  /* 施工事例：写真を少し低くして縦に長くなりすぎないように */
+  .work .ph { aspect-ratio: 16 / 9; }
+  .work__body { padding: 16px 18px 18px; }
+  .works__grid { gap: 16px; }
+
+  /* 工事の流れ：箱を並べる形から、線でつないだタイムライン形式に */
+  .flow__list { gap: 0; margin-top: 28px; }
+  .flow__list li {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0 0 24px 44px;
+  }
+  .flow__list li::before {        /* 丸い目印 */
+    content: "";
+    position: absolute;
+    left: 6px; top: 6px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px var(--yellow);
+  }
+  .flow__list li:not(:last-child)::after { /* つなぎ線 */
+    content: "";
+    position: absolute;
+    left: 14px; top: 30px; bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  .flow__list li:last-child { padding-bottom: 0; }
+  .flow__list h3 { font-size: 17px; }
+
+  /* 対応エリア・FAQ・会社概要の余白を詰める */
+  .area__box { padding: 24px 20px; }
+  .faq__item summary { padding: 16px 44px 16px 44px; font-size: 15px; }
+  .faq__item summary::before { left: 16px; top: 15px; }
+  .faq__item summary::after { right: 16px; }
+  .faq__item p { padding: 0 16px 18px 44px; font-size: 14px; }
+  .company__table { font-size: 14px; }
+  .company__table th { width: 6.5em; padding-left: 4px; }
+
+  /* お問い合わせ：電話番号が小さい画面で折り返さないように */
+  .contact__tel { font-size: clamp(28px, 9vw, 36px); white-space: nowrap; }
+  .contact__card { padding: 24px 16px; }
+  .mail-form { padding: 28px 18px; }
+}
+
+/* とても小さい画面（幅320px前後の古いiPhoneなど） */
+@media (max-width: 359px) {
+  .container, .container--narrow { width: calc(100% - 28px); }
+  .hero__inner { width: calc(100% - 28px); }
+  .logo__img { width: 46px; height: 46px; }
+  .hero__sublinks a { padding: 0 10px; font-size: 13px; }
+  .fixed-cta__btn { font-size: 12px; }
 }
