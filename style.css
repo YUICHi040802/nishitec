@@ -105,7 +105,8 @@ h1, h2, h3, p { margin: 0; }
 .logo__img { width: 56px; height: 56px; border-radius: 50%; }
 .logo__text { display: flex; flex-direction: column; line-height: 1.15; color: var(--navy-deep); }
 .logo__ja { font-size: 11px; font-weight: 700; letter-spacing: .1em; }
-.logo__name { font-size: 22px; font-weight: 900; letter-spacing: .04em; }
+/* 画面幅に合わせて文字サイズが変わる（最小18px〜最大28px） */
+.logo__name { font-size: clamp(18px, calc(14px + 1vw), 28px); font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
 
 .badge-area {
   margin-left: auto;
@@ -154,7 +155,8 @@ h1, h2, h3, p { margin: 0; }
 }
 .gnav__cta { width: 100%; margin-top: 24px; padding: 16px; font-size: 16px; }
 
-@media (min-width: 1024px) {
+/* 横並びメニューは全項目が1行に収まる1200px以上で表示（それ未満はハンバーガー） */
+@media (min-width: 1200px) {
   .menu-btn, .badge-area { display: none; }
   .gnav {
     position: static;
@@ -168,9 +170,9 @@ h1, h2, h3, p { margin: 0; }
     background: transparent;
   }
   .gnav__list { display: flex; gap: 20px; }
-  .gnav__list a { padding: 0; border: 0; font-size: 14px; font-weight: 500; }
+  .gnav__list a { padding: 0; border: 0; font-size: 14px; font-weight: 500; white-space: nowrap; }
   .gnav__list a:hover { color: var(--yellow-dark); }
-  .gnav__cta { width: auto; margin: 0; padding: 10px 20px; font-size: 14px; }
+  .gnav__cta { width: auto; margin: 0; padding: 10px 20px; font-size: 14px; white-space: nowrap; }
 }
 
 /* ---------- ファーストビュー ---------- */
