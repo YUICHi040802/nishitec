@@ -209,15 +209,30 @@ h1, h2, h3, p { margin: 0; }
 }
 .hero__body { max-width: 580px; }
 
-.hero__lead {
-  display: inline-block;
+.hero__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hero__badge {
   color: var(--navy-deep);
   background: var(--yellow);
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 900;
+  padding: 4px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+.hero__lead {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .6);
+  background: rgba(6, 42, 82, .35);
   font-size: 13px;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 6px;
-  margin-bottom: 14px;
 }
 .hero__title {
   font-size: clamp(28px, 7.4vw, 52px);
@@ -405,10 +420,26 @@ h1, h2, h3, p { margin: 0; }
   color: var(--yellow);
   flex-shrink: 0;
 }
+/* 「地元業者で安心！」を一番の強みとして横長で目立たせる */
+.reason__item--feature {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.reason__item.reason__item--feature .reason__num { color: var(--yellow); }
+.reason__item.reason__item--feature h3 { color: #fff; }
+.reason__item.reason__item--feature p { color: rgba(255, 255, 255, .85); }
 .reason__item h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; line-height: 1.5; }
 .reason__item p { color: var(--muted); font-size: 15px; }
 @media (min-width: 768px) {
-  .reason__list { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .reason__item--feature { padding: 32px; }
+  .reason__item.reason__item--feature h3 { font-size: 22px; }
+}
+/* パソコン：01を横長で一番上、02〜04を横3列に */
+@media (min-width: 1024px) {
+  .reason__list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .reason__item--feature { grid-column: 1 / -1; }
+  .reason__item:not(.reason__item--feature) { flex-direction: column; gap: 10px; }
 }
 
 /* ---------- 施工事例 ---------- */
