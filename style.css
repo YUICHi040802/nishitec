@@ -246,7 +246,9 @@ h1, h2, h3, p { margin: 0; }
 .hero__sublinks a {
   font-weight: 700;
   color: var(--navy);
-  padding: 0 28px;
+  font-size: clamp(14px, 3.8vw, 16px);
+  padding: 0 clamp(12px, 4vw, 28px);
+  white-space: nowrap;
 }
 .hero__sublinks a + a { border-left: 1px solid var(--muted); }
 .hero__sublinks a:hover { color: var(--yellow-dark); }
@@ -551,6 +553,76 @@ h1, h2, h3, p { margin: 0; }
 .contact__card--line .contact__big { color: var(--line-green); }
 @media (min-width: 768px) {
   .contact__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- メール相談フォーム ---------- */
+.mail-form {
+  margin-top: 24px;
+  background: #fff;
+  color: var(--text);
+  border-radius: var(--radius);
+  border-top: 6px solid var(--yellow);
+  padding: 32px 20px;
+}
+.mail-form__title { font-size: 20px; color: var(--navy-deep); text-align: center; }
+.mail-form__lead { font-size: 14px; color: var(--muted); text-align: center; margin: 6px 0 24px; }
+
+.form__row { margin-bottom: 18px; }
+.form__row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy-deep);
+  margin-bottom: 6px;
+}
+.form__req, .form__opt {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+.form__req { background: var(--navy); color: #fff; }
+.form__opt { background: var(--tag-bg); color: var(--muted); }
+
+.form input[type="text"],
+.form input[type="tel"],
+.form input[type="email"],
+.form select,
+.form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px未満だとiPhoneで入力時に画面が拡大されるため */
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color .2s, background .2s;
+}
+.form textarea { resize: vertical; min-height: 140px; }
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  background: #fff;
+}
+.form .is-error { border-color: #d14343; background: #fff5f5; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.form__agree { font-size: 14px; margin: 8px 0 20px; }
+.form__agree label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.form__agree input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--navy); }
+
+.form__msg { font-size: 14px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+.form__msg:empty { display: none; }
+.form__msg.is-error { color: #d14343; }
+.form__msg.is-ok { color: var(--navy); background: var(--tag-bg); padding: 16px; border-radius: 10px; }
+.form__submit { border: 0; cursor: pointer; font-family: inherit; }
+.form__submit:disabled { opacity: .6; cursor: wait; transform: none; }
+
+@media (min-width: 768px) {
+  .mail-form { padding: 44px 48px; }
 }
 
 /* ---------- 会社概要 ---------- */

@@ -130,6 +130,7 @@
           <div class="hero__sublinks">
             <a href="tel:000-000-0000">電話で相談</a>
             <a href="#contact">LINEで相談</a>
+            <a href="#mail-form">メールで相談</a>
           </div>
         </div>
       </div>
@@ -374,6 +375,66 @@
             <span class="contact__time">24時間受付</span>
           </a>
         </div>
+
+        <!-- ===== メール相談（お問い合わせフォーム） ===== -->
+        <!-- TODO: Formspree（https://formspree.io）で無料登録し、発行されたURLを action に入れる。
+             例）action="https://formspree.io/f/abcdwxyz"
+             入れるまでは送信されず、「準備中」の案内が出るようになっています -->
+        <div class="mail-form" id="mail-form">
+          <h3 class="mail-form__title">メールでのご相談</h3>
+          <p class="mail-form__lead">24時間受付。内容を確認のうえ、担当者よりご連絡いたします。</p>
+
+          <form class="form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="【ホームページ】解体工事のご相談">
+            <!-- 迷惑メール対策：人には見えない欄。ここに入力があれば送信しない -->
+            <input type="text" name="_gotcha" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form__row">
+              <label for="f-name">お名前<span class="form__req">必須</span></label>
+              <input type="text" id="f-name" name="お名前" autocomplete="name" placeholder="例）姫路 太郎" required>
+            </div>
+            <div class="form__row">
+              <label for="f-tel">電話番号<span class="form__req">必須</span></label>
+              <input type="tel" id="f-tel" name="電話番号" autocomplete="tel" inputmode="tel" placeholder="例）079-000-0000" required>
+            </div>
+            <div class="form__row">
+              <label for="f-email">メールアドレス<span class="form__req">必須</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" placeholder="例）info@example.com" required>
+            </div>
+            <div class="form__row">
+              <label for="f-address">解体予定の建物の場所<span class="form__opt">任意</span></label>
+              <input type="text" id="f-address" name="建物の場所" placeholder="例）姫路市飾磨区〇〇">
+            </div>
+            <div class="form__row">
+              <label for="f-type">ご相談の種類<span class="form__opt">任意</span></label>
+              <select id="f-type" name="ご相談の種類">
+                <option value="">選択してください</option>
+                <option>木造住宅の解体</option>
+                <option>空き家の解体</option>
+                <option>店舗・倉庫・鉄骨造の解体</option>
+                <option>内装解体・部分解体</option>
+                <option>ブロック塀・外構撤去</option>
+                <option>残置物・不用品処分</option>
+                <option>その他・まだ決まっていない</option>
+              </select>
+            </div>
+            <div class="form__row">
+              <label for="f-message">ご相談内容<span class="form__req">必須</span></label>
+              <textarea id="f-message" name="ご相談内容" rows="6" placeholder="例）築50年の木造2階建てを解体したい。だいたいの費用と時期を知りたい。" required></textarea>
+            </div>
+            <div class="form__agree">
+              <label>
+                <input type="checkbox" id="f-agree" name="個人情報の取り扱いに同意" value="同意する" required>
+                入力いただいた個人情報は、お問い合わせへの回答のためだけに使用することに同意します
+              </label>
+            </div>
+
+            <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn--cta form__submit">
+              <span class="btn__main">送信する</span>
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -419,7 +480,7 @@
   <div class="fixed-cta" id="fixedCta">
     <a href="tel:000-000-0000" class="fixed-cta__btn fixed-cta__btn--tel">電話で相談</a>
     <a href="#contact" class="fixed-cta__btn fixed-cta__btn--line">LINEで相談</a>
-    <a href="#contact" class="fixed-cta__btn fixed-cta__btn--mail">無料見積もり</a>
+    <a href="#mail-form" class="fixed-cta__btn fixed-cta__btn--mail">メールで相談</a>
   </div>
 
   <script src="main.js"></script>

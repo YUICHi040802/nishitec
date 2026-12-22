@@ -53,6 +53,61 @@ document.addEventListener('DOMContentLoaded', () => {
     targets.forEach((el) => el.classList.add('is-in'));
   }
 
+  // ---- メール相談フォーム ----
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+
+  const showMsg = (text, type) => {
+    msg.textContent = text;
+    msg.className = 'form__msg' + (type ? ' is-' + type : '');
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // 入力チェック（必須の欄・メールの形・同意）
+    let firstError = null;
+    form.querySelectorAll('[required]').forEach((el) => {
+      const ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+      el.classList.toggle('is-error', !ok);
+      if (!ok && !firstError) firstError = el;
+    });
+    if (firstError) {
+      showMsg('未入力の項目、または正しくない項目があります。赤枠の欄をご確認ください。', 'error');
+      firstError.focus();
+      return;
+    }
+
+    // 送信先がまだ設定されていない間は送らない
+    if (form.action.includes('YOUR_FORM_ID')) {
+      showMsg('現在フォームは準備中です。お手数ですが、お電話またはLINEでご相談ください。', 'error');
+      return;
+    }
+
+    const btn = form.querySelector('.form__submit');
+    btn.disabled = true;
+    showMsg('送信しています…');
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('send failed');
+      form.reset();
+      showMsg('送信が完了しました。内容を確認のうえ、担当者よりご連絡いたします。', 'ok');
+    } catch (err) {
+      showMsg('送信できませんでした。時間をおいて再度お試しいただくか、お電話でご相談ください。', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // 入力し直したら赤枠を消す
+  form.addEventListener('input', (e) => e.target.classList.remove('is-error'));
+  form.addEventListener('change', (e) => e.target.classList.remove('is-error'));
+
   // ---- フッターの年号 ----
   document.getElementById('year').textContent = new Date().getFullYear();
 });
