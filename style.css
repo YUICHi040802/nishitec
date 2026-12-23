@@ -403,8 +403,48 @@ h1, h2, h3, p { margin: 0; }
 .worry__answer strong {
   background: linear-gradient(transparent 60%, rgba(248, 192, 16, .45) 60%);
 }
+/* 空き家のイラスト付きカード */
+.worry__list li.worry__item--photo {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.worry__list li.worry__item--photo::before { content: none; }
+.worry__item--photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.worry__text {
+  display: block;
+  position: relative;
+  padding: 18px 20px 18px 52px;
+}
+.worry__text::before {
+  content: "✓";
+  position: absolute;
+  left: 18px; top: 18px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  display: grid; place-items: center;
+}
 @media (min-width: 768px) {
   .worry__list { grid-template-columns: repeat(2, 1fr); }
+  /* イラスト付きカードを左に縦長で置き、右に残り3つを並べる */
+  .worry__list li.worry__item--photo { grid-row: span 3; }
+  .worry__item--photo img {
+    flex: 1 1 0;
+    min-height: 200px;
+    aspect-ratio: auto;
+    height: 0;
+  }
 }
 
 /* ---------- 写真の仮置き（差し替えるまでのダミー） ---------- */
