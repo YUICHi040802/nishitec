@@ -438,6 +438,8 @@ h1, h2, h3, p { margin: 0; }
 @media (min-width: 768px) {
   .worry__list { grid-template-columns: repeat(2, 1fr); }
   /* 2列×2段。今後ほかのお悩みにもイラストを入れたとき、同じ形のカードが並ぶ */
+  /* イラストのないカードは、隣のイラスト付きカードに合わせて縦に伸ばさない（空白の箱にならないように） */
+  .worry__list > li:not(.worry__item--photo) { align-self: start; }
 }
 
 /* ---------- 写真の仮置き（差し替えるまでのダミー） ---------- */
