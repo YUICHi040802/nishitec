@@ -934,3 +934,178 @@ h1, h2, h3, p { margin: 0; }
   .hero__sublinks a { padding: 0 10px; font-size: 13px; }
   .fixed-cta__btn { font-size: 12px; }
 }
+
+/* ---------- 解体費用シミュレーター ---------- */
+.hero__sim {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--yellow);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sim { background: var(--bg-soft); }
+.sim__box {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.sim__form {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 20px rgba(10, 53, 99, .06);
+}
+.sim__q { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sim__q + .sim__q { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sim__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 12px;
+  padding: 0;
+  /* legend を普通の見出しとして扱い、区切り線と重ならないようにする */
+  float: left;
+  width: 100%;
+}
+.sim__label + * { clear: both; }
+.sim__label { word-break: auto-phrase; }
+.sim__label small { display: inline-block; font-weight: 500; color: var(--muted); font-size: 13px; }
+.sim__step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-family: "Oswald", sans-serif;
+  font-size: 15px;
+}
+.sim__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sim__choices--3 { grid-template-columns: repeat(3, 1fr); }
+.sim__choice { position: relative; display: block; cursor: pointer; }
+.sim__choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sim__choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 52px;
+  height: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all; /* 単語の途中で折り返さない（<wbr> の位置で折り返す） */
+  color: var(--text);
+  background: #fff;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.sim__choice input:checked + span {
+  border-color: var(--navy);
+  background: var(--tag-bg);
+  color: var(--navy);
+}
+.sim__choices--checks .sim__choice span { justify-content: flex-start; text-align: left; padding-left: 38px; }
+.sim__choices--checks .sim__choice span::before {
+  content: "";
+  position: absolute;
+  left: 12px; top: 50%;
+  width: 18px; height: 18px;
+  margin-top: -9px;
+  border: 2px solid #b9c4d2;
+  border-radius: 4px;
+  background: #fff;
+}
+.sim__choices--checks .sim__choice input:checked + span::before {
+  border-color: var(--navy);
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.sim__choice input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.sim__hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.sim__area { display: flex; gap: 8px; align-items: stretch; }
+.sim__area input {
+  flex: 1;
+  min-width: 0;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: right;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  color: var(--navy-deep);
+}
+.sim__area input:focus { outline: none; border-color: var(--navy); }
+.sim__unit { display: flex; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+.sim__unit label { position: relative; cursor: pointer; }
+.sim__unit input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sim__unit span { display: grid; place-items: center; height: 100%; min-width: 56px; padding: 0 12px; font-weight: 700; color: var(--muted); }
+.sim__unit input:checked + span { background: var(--navy); color: #fff; }
+.sim__unit input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: -3px; }
+
+.sim__result {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 22px;
+  text-align: center;
+}
+.sim__result-label { font-weight: 700; font-size: 15px; letter-spacing: .06em; color: var(--yellow); }
+.sim__price {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(36px, 10vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.sim__price small { font-family: "Noto Sans JP", sans-serif; font-size: .38em; margin-left: 2px; }
+.sim__tilde { font-size: .6em; margin: 0 6px; }
+.sim__tax { font-size: 12px; opacity: .8; }
+.sim__breakdown {
+  margin: 18px 0 0;
+  text-align: left;
+  font-size: 13px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.sim__breakdown div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.sim__breakdown div + div { border-top: 1px solid rgba(255, 255, 255, .15); }
+.sim__breakdown dt { opacity: .9; }
+.sim__breakdown dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.sim__note { font-size: 12px; line-height: 1.7; text-align: left; opacity: .85; margin: 14px 0 20px; }
+.sim__cta { width: 100%; padding-inline: 12px; }
+.sim__cta .btn__main { font-size: clamp(17px, 4.6vw, 20px); white-space: nowrap; }
+.sim__tel { display: inline-block; margin-top: 14px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.sim__result.is-invalid .sim__price,
+.sim__result.is-invalid .sim__breakdown { opacity: .35; }
+
+.sim__table-wrap { margin-top: 48px; }
+.sim__table-title { font-size: 18px; color: var(--navy-deep); text-align: center; margin-bottom: 16px; }
+.sim__table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; border-radius: 12px; overflow: hidden; }
+.sim__table th, .sim__table td { padding: 12px 10px; white-space: nowrap; border-bottom: 1px solid var(--line); text-align: center; }
+.sim__table thead th { background: var(--navy); color: #fff; font-weight: 700; }
+.sim__table tbody th { text-align: left; color: var(--navy-deep); white-space: normal; }
+.sim__table-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+@media (max-width: 599px) {
+  .sim__choices--4 { grid-template-columns: 1fr 1fr; }
+  .sim__choices--checks { grid-template-columns: 1fr; }
+  .sim__table { font-size: 13px; }
+  .sim__table th, .sim__table td { padding: 10px 6px; }
+}
+@media (min-width: 600px) {
+  .sim__choices--4 { grid-template-columns: repeat(4, 1fr); }
+  .sim__form { padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .sim__box { grid-template-columns: 1fr 380px; gap: 32px; }
+  .sim__result { position: sticky; top: calc(var(--header-h) + 20px); padding: 32px 28px; }
+}

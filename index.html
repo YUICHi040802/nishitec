@@ -8,7 +8,7 @@
 
   <!-- ▼ 検索結果に出るタイトルと説明文（「姫路 解体」を自然に含める） -->
   <title>姫路市の解体工事ならニシテック｜家屋・空き家・店舗の解体｜無料お見積もり</title>
-  <meta name="description" content="姫路市の解体工事は地元業者で安心のニシテックへ。木造住宅・空き家・店舗・倉庫の解体から、内装解体、ブロック塀撤去、残置物処分まで地元姫路で丁寧に対応。現地調査・お見積もりは無料です。">
+  <meta name="description" content="姫路市の解体工事は地元業者で安心のニシテックへ。木造住宅・空き家・店舗・倉庫の解体から、内装解体、ブロック塀撤去、残置物処分まで地元姫路で丁寧に対応。解体費用の目安がすぐわかるシミュレーター付き。現地調査・お見積もりは無料です。">
 
   <!-- TODO: 本番ドメインが決まったら書き換え -->
   <link rel="canonical" href="https://www.example.com/">
@@ -25,16 +25,16 @@
   <meta name="theme-color" content="#0a3563">
 
   <!-- ファビコン（タブ・検索結果・スマホのホーム画面に出るアイコン） -->
-  <link rel="icon" href="favicon.png?v=20261223" type="image/png" sizes="48x48">
-  <link rel="icon" href="icon-192.png?v=20261223" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261223" sizes="180x180">
+  <link rel="icon" href="favicon.png?v=20261223b" type="image/png" sizes="48x48">
+  <link rel="icon" href="icon-192.png?v=20261223b" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261223b" sizes="180x180">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
 
   <!-- ?v= は更新のたびに変える。スマホに古いデザインが残る（キャッシュ）のを防ぐため -->
-  <link rel="stylesheet" href="style.css?v=20261223">
+  <link rel="stylesheet" href="style.css?v=20261223b">
 
   <!-- ▼ 構造化データ：Googleに「姫路市の解体業者」であることを機械的に伝える -->
   <!-- TODO: 住所・電話番号・営業時間を実際の情報に差し替え（Googleビジネスプロフィールと完全一致させる） -->
@@ -67,6 +67,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {"@type": "Question", "name": "姫路市で家を解体すると、費用はいくらくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "木造住宅の場合、坪単価3〜4.5万円が目安で、30坪の住宅なら約90万〜135万円です。鉄骨造や鉄筋コンクリート造はこれより高くなります。残置物やブロック塀の撤去などで金額が変わるため、無料の現地調査をご利用ください。"}},
       {"@type": "Question", "name": "見積もりは本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、現地調査・お見積もりは無料です。お見積もり後にお断りいただいても費用は一切かかりません。"}},
       {"@type": "Question", "name": "家の中に家具や荷物が残ったままでも大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、残置物の処分もまとめて承ります。ご自身で処分いただくと費用を抑えられる場合もあるので、現地調査の際にご相談ください。"}},
       {"@type": "Question", "name": "近所へのあいさつはしてもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "工事前に当社スタッフが近隣の皆さまへごあいさつに伺い、工事期間や作業時間をご説明します。"}},
@@ -92,6 +93,7 @@
       <nav class="gnav" id="gnav" aria-label="メインメニュー">
         <ul class="gnav__list">
           <li><a href="#service">解体工事の種類</a></li>
+          <li><a href="#simulator">費用シミュレーター</a></li>
           <li><a href="#reason">選ばれる理由</a></li>
           <li><a href="#works">施工事例</a></li>
           <li><a href="#flow">工事の流れ</a></li>
@@ -136,6 +138,7 @@
             <span class="btn__main">無料お見積もり・ご相談</span>
             <span class="btn__sub">お気軽にお問い合わせください</span>
           </a>
+          <a href="#simulator" class="hero__sim">解体費用を30秒でチェック（シミュレーター）</a>
           <div class="hero__sublinks">
             <a href="tel:000-000-0000">電話で相談</a>
             <a href="#contact">LINEで相談</a>
@@ -211,13 +214,101 @@
       </div>
     </section>
 
-    <!-- ===== 中間CTA ===== -->
-    <section class="cta-band">
-      <div class="container cta-band__inner">
-        <p class="cta-band__text">「うちの場合はいくら？」<br class="sp-only">まずはお気軽にご相談ください。</p>
-        <a href="#contact" class="btn btn--cta btn--sm">
-          <span class="btn__main">無料お見積もりはこちら</span>
-        </a>
+    <!-- ===== 解体費用シミュレーター ===== -->
+    <section class="section sim" id="simulator">
+      <div class="container">
+        <h2 class="section__title"><span class="section__en">SIMULATOR</span>姫路市の解体費用シミュレーター</h2>
+        <p class="section__desc">建物の種類と広さを選ぶだけで、解体費用の目安がすぐにわかります。<br class="pc-only">お名前や連絡先の入力は不要です。</p>
+
+        <div class="sim__box">
+          <form class="sim__form" id="simForm" onsubmit="return false;">
+            <!-- 1. 構造 -->
+            <fieldset class="sim__q">
+              <legend class="sim__label"><span class="sim__step">1</span>建物の構造</legend>
+              <div class="sim__choices sim__choices--4">
+                <label class="sim__choice"><input type="radio" name="structure" value="wood" checked><span>木造</span></label>
+                <label class="sim__choice"><input type="radio" name="structure" value="lightsteel"><span>軽量鉄骨</span></label>
+                <label class="sim__choice"><input type="radio" name="structure" value="steel"><span>重量鉄骨</span></label>
+                <label class="sim__choice"><input type="radio" name="structure" value="rc"><span>鉄筋<wbr>コンクリート</span></label>
+              </div>
+              <p class="sim__hint">わからない場合は「木造」のままで大丈夫です（一般的な戸建て住宅の多くは木造です）。</p>
+            </fieldset>
+
+            <!-- 2. 広さ -->
+            <fieldset class="sim__q">
+              <legend class="sim__label"><span class="sim__step">2</span>延床面積（すべての階の合計）</legend>
+              <div class="sim__area">
+                <input type="number" id="simArea" name="area" value="30" min="1" max="1000" step="1" inputmode="decimal" aria-label="延床面積">
+                <div class="sim__unit" role="radiogroup" aria-label="単位">
+                  <label><input type="radio" name="unit" value="tsubo" checked><span>坪</span></label>
+                  <label><input type="radio" name="unit" value="m2"><span>㎡</span></label>
+                </div>
+              </div>
+              <p class="sim__hint">目安：一般的な2階建て住宅で30〜40坪（約100〜130㎡）です。</p>
+            </fieldset>
+
+            <!-- 3. 立地 -->
+            <fieldset class="sim__q">
+              <legend class="sim__label"><span class="sim__step">3</span>建物の前の道路</legend>
+              <div class="sim__choices">
+                <label class="sim__choice"><input type="radio" name="road" value="wide" checked><span>トラックが<wbr>入れる広さ</span></label>
+                <label class="sim__choice"><input type="radio" name="road" value="narrow"><span>道が狭い・<wbr>重機が<wbr>入りにくい</span></label>
+              </div>
+            </fieldset>
+
+            <!-- 4. 残置物 -->
+            <fieldset class="sim__q">
+              <legend class="sim__label"><span class="sim__step">4</span>家の中に残っている家具や荷物</legend>
+              <div class="sim__choices sim__choices--3">
+                <label class="sim__choice"><input type="radio" name="leftover" value="none" checked><span>ほぼ<wbr>ない</span></label>
+                <label class="sim__choice"><input type="radio" name="leftover" value="some"><span>少し<wbr>ある</span></label>
+                <label class="sim__choice"><input type="radio" name="leftover" value="many"><span>たくさん<wbr>ある</span></label>
+              </div>
+            </fieldset>
+
+            <!-- 5. 付帯工事 -->
+            <fieldset class="sim__q">
+              <legend class="sim__label"><span class="sim__step">5</span><span>一緒に撤去したいもの<small>（複数選択可）</small></span></legend>
+              <div class="sim__choices sim__choices--checks">
+                <label class="sim__choice"><input type="checkbox" name="extra" value="block"><span>ブロック塀</span></label>
+                <label class="sim__choice"><input type="checkbox" name="extra" value="garden"><span>庭木・庭石</span></label>
+                <label class="sim__choice"><input type="checkbox" name="extra" value="carport"><span>カーポート・物置</span></label>
+                <label class="sim__choice"><input type="checkbox" name="extra" value="concrete"><span>駐車場などの土間コンクリート</span></label>
+                <label class="sim__choice"><input type="checkbox" name="extra" value="septic"><span>浄化槽</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <!-- 結果 -->
+          <div class="sim__result" aria-live="polite">
+            <p class="sim__result-label">解体費用の目安</p>
+            <p class="sim__price"><span id="simMin">90</span><small>万円</small><span class="sim__tilde">〜</span><span id="simMax">135</span><small>万円</small></p>
+            <p class="sim__tax">（税込・概算）</p>
+            <dl class="sim__breakdown" id="simBreakdown"></dl>
+            <p class="sim__note">※あくまで一般的な目安です。実際の費用は、建物の状態・アスベストの有無・廃材の量などで変わります。正確な金額は無料の現地調査でお出しします。</p>
+            <a href="#mail-form" class="btn btn--cta sim__cta" id="simToForm">
+              <span class="btn__main">この条件で見積もりを依頼</span>
+              <span class="btn__sub">入力した条件がフォームに入ります</span>
+            </a>
+            <a href="tel:000-000-0000" class="sim__tel">電話で相談する</a>
+          </div>
+        </div>
+
+        <!-- 検索エンジンにも読まれる、文字の相場表 -->
+        <div class="sim__table-wrap">
+          <h3 class="sim__table-title">姫路市の解体費用の相場（坪単価の目安）</h3>
+          <!-- TODO: 単価はニシテックの実際の料金に合わせて差し替える（main.js の PRICE と同じ値にする） -->
+          <table class="sim__table">
+            <thead><tr><th>建物の構造</th><th>坪単価の目安</th><th>30坪の場合</th></tr></thead>
+            <tbody>
+              <tr><th>木造</th><td>3〜4.5万円</td><td>約90〜135万円</td></tr>
+              <tr><th>軽量鉄骨</th><td>4〜5.5万円</td><td>約120〜165万円</td></tr>
+              <tr><th>重量鉄骨</th><td>5〜7万円</td><td>約150〜210万円</td></tr>
+              <tr><th>鉄筋コンクリート（RC）</th><td>6〜8万円</td><td>約180〜240万円</td></tr>
+            </tbody>
+          </table>
+          <p class="sim__table-note">※建物本体の解体費用の目安です。残置物の処分、ブロック塀・庭木などの撤去、アスベスト対策は別途かかります。</p>
+        </div>
       </div>
     </section>
 
@@ -342,6 +433,10 @@
       <div class="container container--narrow">
         <h2 class="section__title"><span class="section__en">FAQ</span>よくある質問</h2>
         <div class="faq__list">
+          <details class="faq__item">
+            <summary>姫路市で家を解体すると、費用はいくらくらいですか？</summary>
+            <p>木造住宅の場合、坪単価3〜4.5万円が目安で、30坪の住宅なら約90万〜135万円です。鉄骨造や鉄筋コンクリート造はこれより高くなります。残置物やブロック塀の撤去などで金額が変わるため、<a href="#simulator">解体費用シミュレーター</a>で目安を確認のうえ、無料の現地調査をご利用ください。</p>
+          </details>
           <details class="faq__item">
             <summary>見積もりは本当に無料ですか？</summary>
             <p>はい、現地調査・お見積もりは無料です。お見積もり後にお断りいただいても費用は一切かかりません。</p>
@@ -475,6 +570,7 @@
       <p class="footer__desc">姫路市を中心に、住宅・空き家・店舗の解体工事を行っています。</p>
       <ul class="footer__nav">
         <li><a href="#service">解体工事の種類</a></li>
+        <li><a href="#simulator">費用シミュレーター</a></li>
         <li><a href="#reason">選ばれる理由</a></li>
         <li><a href="#works">施工事例</a></li>
         <li><a href="#area">対応エリア</a></li>
@@ -492,6 +588,6 @@
     <a href="#mail-form" class="fixed-cta__btn fixed-cta__btn--mail">メールで相談</a>
   </div>
 
-  <script src="main.js?v=20261223"></script>
+  <script src="main.js?v=20261223b"></script>
 </body>
 </html>

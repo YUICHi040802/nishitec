@@ -108,6 +108,121 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('input', (e) => e.target.classList.remove('is-error'));
   form.addEventListener('change', (e) => e.target.classList.remove('is-error'));
 
+  // ---- 解体費用シミュレーター ----
+  // TODO: 金額はニシテックの実際の料金に合わせて差し替える（単位：円）。
+  //       index.html の「相場表」とFAQの金額も同じ値にそろえること。
+  const PRICE = {
+    structure: { // 1坪あたりの解体単価 [下限, 上限]
+      wood:       { label: '木造',             range: [30000, 45000] },
+      lightsteel: { label: '軽量鉄骨',         range: [40000, 55000] },
+      steel:      { label: '重量鉄骨',         range: [50000, 70000] },
+      rc:         { label: '鉄筋コンクリート', range: [60000, 80000] },
+    },
+    road: { // 道が狭いと手作業や小型重機が増えるため、本体費用に掛ける倍率
+      wide:   { label: 'トラックが入れる',  rate: [1.0, 1.0] },
+      narrow: { label: '道が狭い',          rate: [1.15, 1.3] },
+    },
+    leftover: { // 残置物の処分費
+      none: { label: 'ほぼない',      range: [0, 0] },
+      some: { label: '少しある',      range: [50000, 150000] },
+      many: { label: 'たくさんある',  range: [150000, 400000] },
+    },
+    extra: { // 付帯工事
+      block:    { label: 'ブロック塀',       range: [100000, 250000] },
+      garden:   { label: '庭木・庭石',       range: [50000, 150000] },
+      carport:  { label: 'カーポート・物置', range: [30000, 100000] },
+      concrete: { label: '土間コンクリート', range: [50000, 150000] },
+      septic:   { label: '浄化槽',           range: [50000, 100000] },
+    },
+  };
+  const M2_PER_TSUBO = 3.305785;
+
+  const simForm = document.getElementById('simForm');
+  if (simForm) {
+    const elMin = document.getElementById('simMin');
+    const elMax = document.getElementById('simMax');
+    const elBreak = document.getElementById('simBreakdown');
+    const resultBox = simForm.parentElement.querySelector('.sim__result');
+    const areaInput = document.getElementById('simArea');
+    const toMan = (yen) => Math.round(yen / 10000); // 円 → 万円
+    const fmtRange = (r) => (r[0] === r[1] ? `${toMan(r[0])}万円` : `${toMan(r[0])}万〜${toMan(r[1])}万円`);
+    let summary = '';
+
+    const calc = () => {
+      const fd = new FormData(simForm);
+      const st = PRICE.structure[fd.get('structure')];
+      const road = PRICE.road[fd.get('road')];
+      const left = PRICE.leftover[fd.get('leftover')];
+      const extras = fd.getAll('extra').map((k) => PRICE.extra[k]);
+      const unit = fd.get('unit');
+      const raw = parseFloat(String(fd.get('area')).replace(/[^\d.]/g, ''));
+      const tsubo = unit === 'm2' ? raw / M2_PER_TSUBO : raw;
+
+      if (!(tsubo > 0) || tsubo > 1000) {
+        resultBox.classList.add('is-invalid');
+        elMin.textContent = '−';
+        elMax.textContent = '−';
+        return;
+      }
+      resultBox.classList.remove('is-invalid');
+
+      const body = [st.range[0] * tsubo * road.rate[0], st.range[1] * tsubo * road.rate[1]];
+      const rows = [[`建物本体（${st.label}・約${Math.round(tsubo * 10) / 10}坪${road.rate[1] > 1 ? '・道が狭い' : ''}）`, body]];
+      if (left.range[1] > 0) rows.push([`残置物の処分（${left.label}）`, left.range]);
+      extras.forEach((e) => rows.push([e.label, e.range]));
+
+      const total = rows.reduce((t, r) => [t[0] + r[1][0], t[1] + r[1][1]], [0, 0]);
+      elMin.textContent = Math.floor(total[0] / 10000).toLocaleString();
+      elMax.textContent = Math.ceil(total[1] / 10000).toLocaleString();
+
+      elBreak.innerHTML = '';
+      rows.forEach(([label, r]) => {
+        const div = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = fmtRange(r);
+        div.append(dt, dd);
+        elBreak.append(div);
+      });
+
+      // フォームへ渡す文章
+      const areaText = `${raw}${unit === 'm2' ? '㎡' : '坪'}`;
+      summary = [
+        '【解体費用シミュレーターの条件】',
+        `・構造：${st.label}`,
+        `・延床面積：${areaText}`,
+        `・前の道路：${road.label}`,
+        `・残置物：${left.label}`,
+        `・一緒に撤去：${extras.length ? extras.map((e) => e.label).join('、') : 'なし'}`,
+        `・シミュレーター結果：約${elMin.textContent}万〜${elMax.textContent}万円`,
+        '',
+      ].join('\n');
+    };
+
+    simForm.addEventListener('input', calc);
+    simForm.addEventListener('change', calc);
+    calc();
+
+    // 「この条件で見積もりを依頼」：条件をお問い合わせフォームに書き込む
+    document.getElementById('simToForm').addEventListener('click', () => {
+      const msg = document.getElementById('f-message');
+      const type = document.getElementById('f-type');
+      if (msg) {
+        const rest = msg.value.replace(/【解体費用シミュレーターの条件】[\s\S]*?シミュレーター結果：[^\n]*\n?\n?/, '');
+        msg.value = summary + rest;
+        msg.classList.remove('is-error');
+      }
+      if (type && !type.value) {
+        const key = new FormData(simForm).get('structure');
+        type.value = key === 'wood' ? '木造住宅の解体' : '店舗・倉庫・鉄骨造の解体';
+      }
+    });
+
+    // 面積欄：フォーカス時に全選択して打ち直しやすく
+    areaInput.addEventListener('focus', () => areaInput.select());
+  }
+
   // ---- フッターの年号 ----
   document.getElementById('year').textContent = new Date().getFullYear();
 });
