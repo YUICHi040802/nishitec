@@ -437,14 +437,7 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (min-width: 768px) {
   .worry__list { grid-template-columns: repeat(2, 1fr); }
-  /* イラスト付きカードを左に縦長で置き、右に残り3つを並べる */
-  .worry__list li.worry__item--photo { grid-row: span 3; }
-  .worry__item--photo img {
-    flex: 1 1 0;
-    min-height: 200px;
-    aspect-ratio: auto;
-    height: 0;
-  }
+  /* 2列×2段。今後ほかのお悩みにもイラストを入れたとき、同じ形のカードが並ぶ */
 }
 
 /* ---------- 写真の仮置き（差し替えるまでのダミー） ---------- */
