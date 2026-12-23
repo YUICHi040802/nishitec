@@ -1002,3 +1002,5 @@ h1, h2, h3, p { margin: 0; }
   .price__table { font-size: 13px; }
   .price__table th, .price__table td { padding: 11px 6px; }
 }
+
+.nowrap { white-space: nowrap; } /* 番地などを途中で改行させない */
