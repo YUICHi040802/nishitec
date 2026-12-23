@@ -428,6 +428,8 @@ h1, h2, h3, p { margin: 0; }
 .ph--4 { background: linear-gradient(135deg, #d9d2c9, #a9a097); }
 .ph--5 { background: linear-gradient(135deg, #c9cdd6, #959caa); }
 .ph--6 { background: linear-gradient(135deg, #e0d3b5, #b8a67e); }
+.ph--7 { background: linear-gradient(135deg, #c3ccd4, #8a96a1); }
+.ph--8 { background: linear-gradient(135deg, #d6d9c6, #a3a88d); }
 
 /* ---------- 解体工事の種類 ---------- */
 .service__grid {
@@ -445,7 +447,7 @@ h1, h2, h3, p { margin: 0; }
 .card__title { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
 .card__body p { font-size: 13px; color: var(--muted); line-height: 1.7; }
 @media (min-width: 1024px) {
-  .service__grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .service__grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } /* 8項目を4列×2段できれいに並べる */
   .card__body { padding: 20px 22px 24px; }
   .card__title { font-size: 19px; }
   .card__body p { font-size: 14px; }
