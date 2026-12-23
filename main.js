@@ -28,6 +28,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // メニュー内のリンクを押したら閉じる
   gnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
 
+  // Escキーでも閉じる
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && gnav.classList.contains('is-open')) {
+      closeMenu();
+      menuBtn.focus();
+    }
+  });
+
+  // メニューを開いたまま画面を広げてパソコン表示になったら、閉じてスクロールの固定を解除する
+  // （解除しないとページがスクロールできなくなる）
+  const pcMq = window.matchMedia('(min-width: 1200px)');
+  pcMq.addEventListener('change', (e) => { if (e.matches) closeMenu(); });
+
+  // LINEのURLがまだ決まっていない間（href="#"）は、押してもページの先頭に飛ばないようにする
+  // TODO: LINE公式アカウントのURLが決まったら href を差し替える
+  document.querySelectorAll('a[href="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => e.preventDefault());
+  });
+
   // ---- スクロールでヘッダーに影 / 下部ボタンを表示 ----
   const onScroll = () => {
     const y = window.scrollY;

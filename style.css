@@ -207,6 +207,9 @@ h1, h2, h3, p { margin: 0; }
   .menu-btn, .badge-area { display: none; }
   .gnav {
     position: static;
+    /* スマホ用の「画面いっぱいの高さ」を必ず解除する。
+       残っていると透明なメニュー枠がページの上にかぶさり、下の部分がクリックできなくなる */
+    height: auto;
     transform: none;
     opacity: 1;
     visibility: visible;
@@ -330,7 +333,7 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 700;
   color: #fff;
   font-size: clamp(14px, 3.8vw, 16px);
-  padding: 0 clamp(12px, 4vw, 28px);
+  padding: 10px clamp(12px, 4vw, 28px); /* 上下にも余白をとって指で押しやすく */
   white-space: nowrap;
 }
 .hero__sublinks a + a { border-left: 1px solid rgba(255, 255, 255, .5); }
@@ -808,9 +811,10 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 0 8px;
   margin: 24px 0;
 }
+.footer__nav a { display: inline-block; padding: 10px 6px; } /* 押せる範囲を広げる */
 .footer__nav a:hover { color: var(--yellow); }
 .footer__copy { font-size: 12px; opacity: .6; }
 @media (min-width: 768px) {
@@ -968,14 +972,15 @@ h1, h2, h3, p { margin: 0; }
   .container, .container--narrow { width: calc(100% - 28px); }
   .hero__inner { width: calc(100% - 28px); }
   .logo__img { width: 46px; height: 46px; }
-  .hero__sublinks a { padding: 0 10px; font-size: 13px; }
+  .hero__sublinks a { padding: 10px; font-size: 13px; }
   .fixed-cta__btn { font-size: 12px; }
 }
 
 /* ---------- 解体費用シミュレーター ---------- */
 .hero__sim {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: 6px;
+  padding: 8px 0;
   color: var(--yellow);
   font-weight: 700;
   font-size: 15px;
@@ -1120,7 +1125,7 @@ h1, h2, h3, p { margin: 0; }
 .sim__note { font-size: 12px; line-height: 1.7; text-align: left; opacity: .85; margin: 14px 0 20px; }
 .sim__cta { width: 100%; padding-inline: 12px; }
 .sim__cta .btn__main { font-size: clamp(17px, 4.6vw, 20px); white-space: nowrap; }
-.sim__tel { display: inline-block; margin-top: 14px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.sim__tel { display: inline-block; margin-top: 6px; padding: 10px 8px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .sim__result.is-invalid .sim__price,
 .sim__result.is-invalid .sim__breakdown { opacity: .35; }
 
