@@ -25,16 +25,16 @@
   <meta name="theme-color" content="#0a3563">
 
   <!-- ファビコン（タブ・検索結果・スマホのホーム画面に出るアイコン） -->
-  <link rel="icon" href="favicon.png?v=20261225m" type="image/png" sizes="48x48">
-  <link rel="icon" href="icon-192.png?v=20261225m" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225m" sizes="180x180">
+  <link rel="icon" href="favicon.png?v=20261225n" type="image/png" sizes="48x48">
+  <link rel="icon" href="icon-192.png?v=20261225n" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225n" sizes="180x180">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
 
   <!-- ?v= は更新のたびに変える。スマホに古いデザインが残る（キャッシュ）のを防ぐため -->
-  <link rel="stylesheet" href="style.css?v=20261225m">
+  <link rel="stylesheet" href="style.css?v=20261225n">
 
   <!-- ▼ 構造化データ：Googleに「姫路市の解体業者」であることを機械的に伝える -->
   <!-- 住所・電話番号は名刺の情報。Googleビジネスプロフィールにも一字一句同じ表記で登録する。TODO: 営業時間を実際の情報に差し替え -->
@@ -46,6 +46,7 @@
     "alternateName": "NISHI-TECH",
     "description": "兵庫県姫路市の解体工事業者。木造住宅・空き家・店舗・倉庫の解体、内装解体、ブロック塀撤去に対応。",
     "url": "https://www.example.com/",
+    "sameAs": ["https://www.instagram.com/nishitech.himeji.kaitai/"],
     "logo": "https://www.example.com/images/logo.jpg",
     "image": "https://www.example.com/images/logo.jpg",
     "telephone": "079-228-0570",
@@ -362,6 +363,22 @@
       </div>
     </section>
 
+    <!-- ===== Instagram ===== -->
+    <section class="section insta" id="instagram">
+      <div class="container">
+        <div class="insta__card fade">
+          <div class="insta__icon"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></div>
+          <div class="insta__body">
+            <p class="insta__en">INSTAGRAM</p>
+            <h2 class="insta__title">現場の様子を<span class="nowrap">Instagramで発信中</span></h2>
+            <p class="insta__text">姫路市内での解体工事の様子や、作業前・作業後の写真などを投稿しています。どんな雰囲気で工事をしているのか、ぜひのぞいてみてください。</p>
+            <p class="insta__account">@nishitech.himeji.kaitai</p>
+          </div>
+          <a href="https://www.instagram.com/nishitech.himeji.kaitai/" class="insta__btn" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagramを見る</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 工事の流れ ===== -->
     <section class="section flow" id="flow">
       <div class="container">
@@ -548,6 +565,7 @@
         <li><a href="#faq">よくある質問</a></li>
         <li><a href="#company">会社概要</a></li>
       </ul>
+      <a href="https://www.instagram.com/nishitech.himeji.kaitai/" class="footer__sns" target="_blank" rel="noopener" aria-label="ニシテックのInstagram（新しいタブで開きます）"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a>
       <p class="footer__copy">&copy; <span id="year"></span> NISHI-TECH Co., Ltd.</p>
     </div>
   </footer>
@@ -559,6 +577,6 @@
     <a href="#mail-form" class="fixed-cta__btn fixed-cta__btn--mail">メールで相談</a>
   </div>
 
-  <script src="main.js?v=20261225m"></script>
+  <script src="main.js?v=20261225n"></script>
 </body>
 </html>

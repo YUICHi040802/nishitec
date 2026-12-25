@@ -695,6 +695,86 @@ img.card__img--plant { object-position: 40% 70%; } /* 空を減らし、設備�
   .works__grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* ---------- Instagram ---------- */
+.ig-icon { width: 1em; height: 1em; flex-shrink: 0; }
+.insta__card {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+/* 上の端に、Instagramらしい色の帯を細く入れる */
+.insta__card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+.insta__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 40px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.insta__en { font-family: "Oswald", sans-serif; font-size: 14px; letter-spacing: .2em; color: var(--yellow-dark); }
+.insta__title { font-size: clamp(20px, 5vw, 26px); font-weight: 900; color: var(--navy-deep); line-height: 1.5; margin: 4px 0 10px; }
+.insta__text { color: var(--muted); font-size: 15px; max-width: 34em; }
+.insta__account { margin-top: 10px; font-weight: 700; color: var(--navy); word-break: break-all; }
+.insta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: min(260px, 100%);
+  padding: 16px 28px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  background: linear-gradient(90deg, #f58529, #dd2a7b 50%, #8134af);
+  box-shadow: 0 8px 20px rgba(221, 42, 123, .3);
+  transition: transform .2s, box-shadow .2s;
+}
+.insta__btn .ig-icon { font-size: 22px; }
+.insta__btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(221, 42, 123, .4); }
+@media (min-width: 768px) {
+  .insta__card {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    gap: 32px;
+    padding: 40px 44px;
+  }
+  .insta__icon { width: 96px; font-size: 52px; border-radius: 26px; }
+}
+
+/* フッターのInstagramリンク */
+.footer__sns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 999px;
+  font-weight: 700;
+}
+.footer__sns .ig-icon { font-size: 20px; }
+.footer__sns:hover { color: var(--yellow); border-color: var(--yellow); }
+
 /* ---------- 工事の流れ ---------- */
 .flow__list {
   display: grid;
