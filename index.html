@@ -25,16 +25,16 @@
   <meta name="theme-color" content="#0a3563">
 
   <!-- ファビコン（タブ・検索結果・スマホのホーム画面に出るアイコン） -->
-  <link rel="icon" href="favicon.png?v=20261225n" type="image/png" sizes="48x48">
-  <link rel="icon" href="icon-192.png?v=20261225n" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225n" sizes="180x180">
+  <link rel="icon" href="favicon.png?v=20261225o" type="image/png" sizes="48x48">
+  <link rel="icon" href="icon-192.png?v=20261225o" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261225o" sizes="180x180">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
 
   <!-- ?v= は更新のたびに変える。スマホに古いデザインが残る（キャッシュ）のを防ぐため -->
-  <link rel="stylesheet" href="style.css?v=20261225n">
+  <link rel="stylesheet" href="style.css?v=20261225o">
 
   <!-- ▼ 構造化データ：Googleに「姫路市の解体業者」であることを機械的に伝える -->
   <!-- 住所・電話番号は名刺の情報。Googleビジネスプロフィールにも一字一句同じ表記で登録する。TODO: 営業時間を実際の情報に差し替え -->
@@ -98,7 +98,7 @@
           <li><a href="#service">解体工事の種類</a></li>
           <li><a href="#price">費用の相場</a></li>
           <li><a href="#reason">選ばれる理由</a></li>
-          <li><a href="#works">施工事例</a></li>
+          <!-- 施工事例は一旦非表示：再表示するときはこのコメントを外す <li><a href="#works">施工事例</a></li> -->
           <li><a href="#flow">工事の流れ</a></li>
           <li><a href="#area">対応エリア</a></li>
           <li><a href="#faq">よくある質問</a></li>
@@ -317,8 +317,8 @@
       </div>
     </section>
 
-    <!-- ===== 施工事例 ===== -->
-    <section class="section works" id="works">
+    <!-- ===== 施工事例（一旦非表示：再表示するときは hidden を消す） ===== -->
+    <section class="section works" id="works" hidden>
       <div class="container">
         <h2 class="section__title"><span class="section__en">WORKS</span>姫路市の解体施工事例</h2>
         <p class="section__desc">※ 以下はサンプルです。実際の事例（場所・構造・坪数・工期）に差し替えてください。</p>
@@ -559,7 +559,7 @@
         <li><a href="#service">解体工事の種類</a></li>
         <li><a href="#price">費用の相場</a></li>
         <li><a href="#reason">選ばれる理由</a></li>
-        <li><a href="#works">施工事例</a></li>
+        <!-- 施工事例は一旦非表示：再表示するときはこのコメントを外す <li><a href="#works">施工事例</a></li> -->
         <li><a href="#flow">工事の流れ</a></li>
         <li><a href="#area">対応エリア</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -577,6 +577,6 @@
     <a href="#mail-form" class="fixed-cta__btn fixed-cta__btn--mail">メールで相談</a>
   </div>
 
-  <script src="main.js?v=20261225n"></script>
+  <script src="main.js?v=20261225o"></script>
 </body>
 </html>

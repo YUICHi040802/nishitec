@@ -1212,3 +1212,6 @@ img.card__img--plant { object-position: 40% 70%; } /* 空を減らし、設備�
 }
 
 .nowrap { white-space: nowrap; } /* 番地などを途中で改行させない */
+
+/* hidden を付けた要素は必ず非表示にする（施工事例の一時非表示など） */
+[hidden] { display: none !important; }
