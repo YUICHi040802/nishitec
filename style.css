@@ -471,6 +471,7 @@ img.card__img {
 }
 img.card__img--akiya { object-position: 62% 50%; } /* 建物が真ん中に来るよう少し右寄りを表示 */
 img.card__img--block { object-position: 42% 50%; } /* 重機と崩れた塀が真ん中に来るよう少し左寄りを表示 */
+img.card__img--plant { object-position: 40% 70%; } /* 空を減らし、設備が真ん中に来るよう下寄りを表示 */
 .ph--1 { background: linear-gradient(135deg, #b9c7d6, #7f8fa3); }
 .ph--2 { background: linear-gradient(135deg, #d8cdb8, #a8987c); }
 .ph--3 { background: linear-gradient(135deg, #c6d3c4, #8ea38b); }
