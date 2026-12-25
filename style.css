@@ -460,6 +460,15 @@ h1, h2, h3, p { margin: 0; }
   font-size: 14px;
   letter-spacing: .2em;
 }
+/* 実際の写真を入れたカード（ダミーと同じ大きさで、はみ出す部分は切り取る） */
+img.card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 55% 50%;
+  background: none;
+}
 .ph--1 { background: linear-gradient(135deg, #b9c7d6, #7f8fa3); }
 .ph--2 { background: linear-gradient(135deg, #d8cdb8, #a8987c); }
 .ph--3 { background: linear-gradient(135deg, #c6d3c4, #8ea38b); }
