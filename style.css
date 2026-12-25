@@ -669,9 +669,11 @@ img.card__img--plant { object-position: 40% 70%; } /* 空を減らし、設備�
   transform: translateY(-50%);
   font-size: 22px;
   color: var(--muted);
-  transition: transform .2s;
+  transition: transform .3s ease;
 }
 .faq__item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq__item.is-closing summary::after { transform: translateY(-50%) rotate(0deg); } /* 閉じ始めた瞬間に＋へ戻す */
+.faq__body { overflow: hidden; } /* 開閉アニメーション中に中身がはみ出さないように */
 .faq__item p {
   padding: 0 20px 20px 52px;
   color: var(--muted);

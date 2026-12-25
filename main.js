@@ -122,6 +122,41 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('input', (e) => e.target.classList.remove('is-error'));
   form.addEventListener('change', (e) => e.target.classList.remove('is-error'));
 
+  // ---- よくある質問：回答をなめらかに開閉 ----
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.faq__item').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const body = item.querySelector('.faq__body');
+    if (!summary || !body || !body.animate) return;
+    let anim = null;
+
+    summary.addEventListener('click', (e) => {
+      if (reduceMotion.matches) return; // 動きを減らす設定の人には、ふつうの開閉のまま
+      e.preventDefault();
+      const closing = item.open && !item.classList.contains('is-closing');
+      const from = item.open ? body.getBoundingClientRect().height : 0; // 途中で押し直しても、今の高さから続ける（閉じている時は0から）
+      if (anim) anim.cancel();
+
+      if (closing) {
+        item.classList.add('is-closing');
+        anim = body.animate(
+          [{ height: from + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+        );
+        anim.onfinish = () => { item.open = false; item.classList.remove('is-closing'); anim = null; };
+      } else {
+        item.classList.remove('is-closing');
+        item.open = true;
+        const to = body.scrollHeight;
+        anim = body.animate(
+          [{ height: (from || 0) + 'px', opacity: from ? 1 : 0 }, { height: to + 'px', opacity: 1 }],
+          { duration: 320, easing: 'cubic-bezier(.4, 0, .2, 1)' }
+        );
+        anim.onfinish = () => { anim = null; };
+      }
+    });
+  });
+
   // ---- フッターの年号 ----
   document.getElementById('year').textContent = new Date().getFullYear();
 });
