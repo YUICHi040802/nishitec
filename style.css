@@ -469,6 +469,7 @@ img.card__img {
   object-position: 55% 50%;
   background: none;
 }
+img.card__img--akiya { object-position: 62% 50%; } /* 建物が真ん中に来るよう少し右寄りを表示 */
 .ph--1 { background: linear-gradient(135deg, #b9c7d6, #7f8fa3); }
 .ph--2 { background: linear-gradient(135deg, #d8cdb8, #a8987c); }
 .ph--3 { background: linear-gradient(135deg, #c6d3c4, #8ea38b); }
