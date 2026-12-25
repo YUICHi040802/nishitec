@@ -41,11 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const pcMq = window.matchMedia('(min-width: 1200px)');
   pcMq.addEventListener('change', (e) => { if (e.matches) closeMenu(); });
 
-  // LINEのURLがまだ決まっていない間（href="#"）は、押してもページの先頭に飛ばないようにする
-  // TODO: LINE公式アカウントのURLが決まったら href を差し替える
-  document.querySelectorAll('a[href="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => e.preventDefault());
-  });
 
   // ---- スクロールでヘッダーに影 / 下部ボタンを表示 ----
   const onScroll = () => {
